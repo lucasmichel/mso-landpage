@@ -31,7 +31,7 @@ export function resolvePublicSite(requestHost: string | null | undefined): Publi
       kind: 'company',
       hostname: baseDomain,
       title: 'Meu Sistema Online',
-      description: 'A página institucional da MSO ainda está em preparação.',
+      description: 'Software de baixo custo e adaptado para microempresas e profissionais autônomos de Moreno e região.',
     };
   }
 

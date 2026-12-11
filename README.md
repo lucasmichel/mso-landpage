@@ -19,17 +19,21 @@ O Compose publica somente em loopback. No Linux/WSL, use o daemon rootless exigi
 ```sh
 export DOCKER_CONTEXT=rootless
 export MSO_WSL_ROOTLESS=1
+export PUBLIC_BASE_DOMAIN=localhost
+export LANDPAGE_INDEXABLE=false
 docker compose up -d --build
 ```
 
-Consulte o site usando um Host conhecido, por exemplo:
+Abra a página institucional em <http://localhost:13300/>. Para consultar o placeholder do produto:
 
 ```sh
-curl -H 'Host: meusistemaonline.app.br' http://127.0.0.1:13300/
-curl -H 'Host: automovel.meusistemaonline.app.br' http://127.0.0.1:13300/
+curl -H 'Host: localhost' http://127.0.0.1:13300/
+curl -H 'Host: automovel.localhost' http://127.0.0.1:13300/
 ```
 
-O conteúdo inicial é um placeholder `noindex`, não uma página pronta para publicação. O host de cliente permanece 404 até que a origem do conteúdo público e a aprovação estejam implementadas. Para produção, falta gerar e versionar `pnpm-lock.yaml`, concluir conteúdo e metadados, criar o roteamento da borda e validar certificado, DNS, sitemap e indexação.
+O nome do projeto Compose é `mso-landpage`; os containers, imagens e redes criados por ele usam esse prefixo. Para parar e remover os containers e a rede local, execute `docker compose down` no mesmo checkout, mantendo `DOCKER_CONTEXT=rootless` e `MSO_WSL_ROOTLESS=1`.
+
+A página institucional local apresenta a proposta da MSO para microempresas e profissionais autônomos de Moreno e região. A página do produto permanece como placeholder; hosts de cliente retornam 404 até que a origem do conteúdo público e a aprovação estejam implementadas. A indexação permanece desligada por padrão. Para produção, falta gerar e versionar `pnpm-lock.yaml`, concluir a aprovação de conteúdo e metadados, criar o roteamento da borda e validar certificado, DNS, sitemap e indexação.
 
 ## Estado
 

@@ -26,6 +26,6 @@ COPY --from=build --chown=node:node /app/public ./public
 USER node
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
-  CMD node -e "fetch('http://127.0.0.1:3000/', {headers:{host:'meusistemaonline.app.br'}}).then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+  CMD node -e "const http=require('http'); const host=process.env.PUBLIC_BASE_DOMAIN||'meusistemaonline.app.br'; const req=http.get({hostname:'127.0.0.1',port:3000,path:'/',headers:{host}},res=>process.exit(res.statusCode>=200&&res.statusCode<400?0:1)); req.on('error',()=>process.exit(1))"
 
 CMD ["node", "server.js"]
