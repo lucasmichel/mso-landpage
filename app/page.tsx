@@ -1,12 +1,12 @@
 import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
+import { LandingEffects } from '@/components/landing-effects';
+import { AudienceArt, ServiceIcon, WorkflowArt } from '@/components/section-art';
 import { MsoLandpageAnchor } from '@/components/mso-landpage-anchor';
 import { canonicalUrl, isIndexable, resolvePublicSite } from '@/lib/public-host';
 
 const whatsappUrl = 'https://wa.me/5581993031302';
-const phoneUrl = 'tel:+5581993031302';
-const phoneLabel = '(81) 99303-1302';
 
 async function currentSite() {
   return resolvePublicSite((await headers()).get('host'));
@@ -44,23 +44,10 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-function ContactLinks({ compact = false }: { compact?: boolean }) {
-  return (
-    <div className={compact ? 'contact-links contact-links--compact' : 'contact-links'}>
-      <a className="button button--primary" href={whatsappUrl} target="_blank" rel="noreferrer">
-        Fale com a MSO pelo WhatsApp
-        <span className="button__arrow" aria-hidden="true">↗</span>
-      </a>
-      <a className="phone-link" href={phoneUrl}>
-        <span className="phone-link__label">ou ligue</span> {phoneLabel}
-      </a>
-    </div>
-  );
-}
-
 function CompanyLandingPage() {
   return (
     <div className="site-shell">
+      <LandingEffects />
       <MsoLandpageAnchor className="skip-link" href="#conteudo">Pular para o conteúdo</MsoLandpageAnchor>
 
       <header className="site-header">
@@ -69,24 +56,28 @@ function CompanyLandingPage() {
             <span>Meu Sistema Online</span>
           </MsoLandpageAnchor>
           <nav className="main-nav" aria-label="Navegação principal">
+            <MsoLandpageAnchor href="#servicos">Serviços</MsoLandpageAnchor>
             <MsoLandpageAnchor href="#como-funciona">Como funciona</MsoLandpageAnchor>
-            <MsoLandpageAnchor href="#proposito">Nosso propósito</MsoLandpageAnchor>
-            <MsoLandpageAnchor className="main-nav__contact" href="#contato">Contato</MsoLandpageAnchor>
+            <MsoLandpageAnchor href="#para-quem">Para quem</MsoLandpageAnchor>
           </nav>
         </div>
       </header>
 
-      <main id="conteudo">
-        <section className="hero section-wrap" id="inicio" aria-labelledby="hero-title">
+      <main id="conteudo" tabIndex={-1}>
+        <section className="hero section-wrap" id="inicio" tabIndex={-1} aria-labelledby="hero-title">
           <div className="hero__copy">
-            <p className="location-line"><span aria-hidden="true" /> Moreno e cidades vizinhas</p>
-            <h1 id="hero-title">Software pensado para quem faz o negócio acontecer.</h1>
-            <p className="hero__description">
-              A MSO cria softwares de baixo custo e adaptados à rotina de microempresas e profissionais autônomos,
-              com atendimento próximo e humanizado.
-            </p>
-            <ContactLinks />
-            <p className="hero__note">Tecnologia com conversa direta, desde a primeira ideia.</p>
+            <p className="location-line"><span aria-hidden="true" /> Atendemos em Moreno e região</p>
+            <h1 id="hero-title">Sistema sob medida, automações, sites e apps.</h1>
+            <p className="hero__description">Tudo para atender às suas necessidades.</p>
+            <div className="contact-links">
+              <a className="button button--primary" href={whatsappUrl} target="_blank" rel="noreferrer" aria-label="Fale com a gente! Pelo WhatsApp">
+                Fale com a gente!
+                <svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <path d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.5L3.5 20.5l1.2-4.3a8.5 8.5 0 1 1 15.8-4.4Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+                  <path d="M9 7.5c-.6 0-1.4.7-1.4 1.8 0 2.7 4.2 6.8 6.8 6.8 1 0 1.9-.7 1.9-1.5 0-.3-.1-.5-.5-.7l-1.8-.9c-.4-.2-.6-.1-.8.2l-.6.7a7.4 7.4 0 0 1-3-3l.6-.7c.2-.2.3-.4.1-.8l-.8-1.7c-.1-.2-.3-.2-.5-.2Z" fill="currentColor" />
+                </svg>
+              </a>
+            </div>
           </div>
 
           <div className="hero-art" aria-hidden="true">
@@ -116,100 +107,78 @@ function CompanyLandingPage() {
               <circle cx="260" cy="258" r="35" stroke="#FF5E3A" strokeOpacity=".5" />
               <circle cx="260" cy="258" r="7" fill="#FFF1EE" />
             </svg>
-            <span className="hero-art__spark hero-art__spark--one" />
-            <span className="hero-art__spark hero-art__spark--two" />
-            <span className="hero-art__spark hero-art__spark--three" />
+            <span className="hero-art__planet" />
+            <span className="hero-art__satellite hero-art__satellite--outer" />
+            <span className="hero-art__satellite hero-art__satellite--inner" />
           </div>
-          <MsoLandpageAnchor className="scroll-cue" href="#como-funciona">
-            <span>Conheça nosso jeito de criar</span>
-            <span className="scroll-cue__line" aria-hidden="true" />
-          </MsoLandpageAnchor>
         </section>
 
-        <section className="process section-wrap" aria-labelledby="como-funciona">
-          <div className="section-intro">
-            <p className="section-kicker">Uma parceria próxima</p>
-            <h2 id="como-funciona">A solução começa entendendo a sua rotina.</h2>
-            <p>
-              Cada negócio tem seu jeito de trabalhar. A tecnologia precisa partir dessa realidade e ajudar onde faz diferença.
-            </p>
-          </div>
+        <div className="section-grid">
+          <section className="process section-wrap" id="servicos" tabIndex={-1} aria-labelledby="servicos-title">
+            <div className="section-intro">
+              <h2 id="servicos-title">Serviços</h2>
+            </div>
 
-          <div className="process__body">
-            <svg className="process__connector" viewBox="0 0 24 500" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-              <path d="M12 0V500" pathLength="1" />
-            </svg>
-            <ol className="steps">
+            <ul className="steps" role="list">
               <li className="step">
-                <span className="step__number">01</span>
+                <ServiceIcon service="systems" />
                 <div>
-                  <h3>Começamos pela necessidade</h3>
-                  <p>Conversamos sobre o trabalho do dia a dia e entendemos o que uma ferramenta pode facilitar.</p>
+                  <h3>Sistemas sob medida</h3>
+                  <p>Software adaptado à rotina do seu negócio.</p>
                 </div>
-                <span className="step__symbol step__symbol--coral" aria-hidden="true">↗</span>
               </li>
               <li className="step">
-                <span className="step__number">02</span>
+                <ServiceIcon service="automation" />
                 <div>
-                  <h3>Criamos uma solução adequada</h3>
-                  <p>Desenvolvemos software com propósito claro, pensado para a realidade de quem vai usar.</p>
+                  <h3>Automação</h3>
+                  <p>Não fique preso a tarefas repetitivas do dia a dia.</p>
                 </div>
-                <span className="step__symbol step__symbol--gold" aria-hidden="true">＋</span>
               </li>
               <li className="step">
-                <span className="step__number">03</span>
+                <ServiceIcon service="sites" />
                 <div>
-                  <h3>Adaptamos quando faz sentido</h3>
-                  <p>Se outro negócio tem uma necessidade parecida, podemos aproveitar uma base e ajustá-la ao seu contexto.</p>
+                  <h3>Sites</h3>
+                  <p>Páginas para apresentar seu negócio.</p>
                 </div>
-                <span className="step__symbol step__symbol--coral" aria-hidden="true">◎</span>
               </li>
-            </ol>
-          </div>
-        </section>
+              <li className="step">
+                <ServiceIcon service="apps" />
+                <div>
+                  <h3>Apps</h3>
+                  <p>Aplicativos para usar no celular.</p>
+                </div>
+              </li>
+            </ul>
+          </section>
 
-        <section className="intelligence section-wrap" aria-labelledby="intelligence-title">
-          <div className="intelligence__visual" aria-hidden="true">
-            <span className="intelligence__ring intelligence__ring--one" />
-            <span className="intelligence__ring intelligence__ring--two" />
-            <span className="intelligence__center" />
-            <span className="intelligence__dot intelligence__dot--one" />
-            <span className="intelligence__dot intelligence__dot--two" />
-            <span className="intelligence__dot intelligence__dot--three" />
-          </div>
-          <div className="intelligence__copy">
-            <p className="section-kicker">Inteligência com propósito</p>
-            <h2 id="intelligence-title">Tecnologia boa entende as pessoas que a usam.</h2>
-            <p>
-              Software inteligente começa com uma solução bem pensada e adaptada ao negócio. Recursos de inteligência artificial
-              entram quando fazem sentido e estão disponíveis no produto.
-            </p>
-          </div>
-        </section>
+          <section className="feature section-wrap" id="como-funciona" tabIndex={-1} aria-labelledby="workflow-title">
+            <div className="section-intro">
+              <h2 id="workflow-title">Como funciona</h2>
+              <p>
+                Combinamos experiência técnica e inteligência artificial para analisar, entender e propor soluções para sua demanda.
+                Usamos ferramentas modernas para agilizar o desenvolvimento e criar um software alinhado às necessidades do seu negócio.
+              </p>
+            </div>
+            <WorkflowArt />
+          </section>
 
-        <section className="purpose section-wrap" aria-labelledby="proposito">
-          <div className="purpose__mark" aria-hidden="true">“</div>
-          <p className="section-kicker">O que nos move</p>
-          <h2 id="proposito">Criar ferramentas que facilitem a rotina e ajudem os negócios a buscar mais rentabilidade e qualidade de vida.</h2>
-          <p className="purpose__note">Um propósito para construir tecnologia que esteja a serviço de quem empreende.</p>
-        </section>
-
-        <section className="contact section-wrap" aria-labelledby="contato">
-          <div className="contact__copy">
-            <p className="section-kicker">Perto para conversar</p>
-            <h2 id="contato">Tem uma necessidade no seu negócio?</h2>
-            <p>Conte para a MSO. Vamos conversar sobre uma solução possível para a sua rotina.</p>
-          </div>
-          <ContactLinks compact />
-        </section>
+          <section className="feature section-wrap" id="para-quem" tabIndex={-1} aria-labelledby="para-quem-title">
+            <div className="section-intro">
+              <h2 id="para-quem-title">Feito para quem faz Moreno e região acontecer.</h2>
+              <p>
+                Atendemos desde profissionais autônomos até microempresas, clínicas, farmácias, escolas e comércios locais.
+                Criamos softwares sob medida com foco em manter a tecnologia acessível ao orçamento dos negócios da região.
+              </p>
+            </div>
+            <AudienceArt />
+          </section>
+        </div>
       </main>
 
       <footer className="site-footer section-wrap">
         <MsoLandpageAnchor className="wordmark wordmark--footer" href="#inicio">
           <span>Meu Sistema Online</span>
         </MsoLandpageAnchor>
-        <span>Moreno e cidades vizinhas</span>
-        <a href={phoneUrl}>{phoneLabel}</a>
       </footer>
     </div>
   );

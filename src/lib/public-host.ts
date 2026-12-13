@@ -31,7 +31,7 @@ export function resolvePublicSite(requestHost: string | null | undefined): Publi
       kind: 'company',
       hostname: baseDomain,
       title: 'Meu Sistema Online',
-      description: 'Software de baixo custo e adaptado para microempresas e profissionais autônomos de Moreno e região.',
+      description: 'Sistemas sob medida, automações, sites e aplicativos para negócios de Moreno (PE) e região.',
     };
   }
 
