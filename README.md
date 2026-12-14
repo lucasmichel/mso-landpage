@@ -38,3 +38,9 @@ A página institucional local apresenta a proposta da MSO para microempresas e p
 ## Estado
 
 Atividade em andamento: `14/ATV-002` no repositório principal. Este é um checkout Git independente com remoto SSH configurado. DNS, certificado, roteamento de produção e publicação do site continuam pendentes.
+
+## CI e homologação privada
+
+O workflow **CI da landing** compila e testa este repositório em runner descartável: HTTP 200 na página inicial, `noindex` e HTTP 404 para host inesperado. Não faz deploy nem acessa segredos.
+
+O workflow **Deploy privado da landing** é manual, somente da `main` deste repositório. Antes de habilitar, proteja o environment `hml-landpage` para aceitar só a `main`, cadastre a chave exclusiva de deploy e a chave pública verificada do servidor, configure o endereço e a porta de SSH. O servidor aceita apenas a operação restrita `deploy-landing`; ele fixa a revisão autorizada, não confia no SHA enviado pelo runner. Não reutilize chave do Cérebro nem chave pessoal. Sem cadastro de credenciais novas, o workflow contínua indisponível e a implantação existente não é alterada. Sem publicação de DNS ou alteração no firewall.
