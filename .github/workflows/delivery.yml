@@ -1,0 +1,58 @@
+name: Entrega da landing por branch
+on:
+  push:
+    branches: [develop, main]
+permissions:
+  contents: read
+jobs:
+  test:
+    uses: ./.github/workflows/ci.yml
+  deploy:
+    name: Deploy da revisão testada
+    needs: test
+    if: >-
+      github.repository == 'lucasmichel/mso-landpage' &&
+      ((github.ref == 'refs/heads/develop' && vars.LANDING_ENABLE_HOMOLOGACAO == 'true') ||
+      (github.ref == 'refs/heads/main' && vars.LANDING_ENABLE_PRODUCAO == 'true'))
+    permissions: {}
+    environment: ${{ github.ref == 'refs/heads/main' && 'producao-landpage' || 'homologacao-landpage' }}
+    concurrency:
+      group: ${{ github.ref == 'refs/heads/main' && 'deploy-prod-landpage' || 'deploy-hml-landpage' }}
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Implantar exatamente a revisão testada
+        env:
+          DEPLOY_KEY: ${{ secrets.LANDING_DEPLOY_KEY }}
+          KNOWN_HOSTS: ${{ secrets.LANDING_KNOWN_HOSTS }}
+          VPS_HOST: ${{ secrets.LANDING_HOST }}
+          VPS_PORT: ${{ vars.LANDING_PORT }}
+          DEPLOY_ENABLED: ${{ vars.LANDING_DEPLOY_ENABLED }}
+        run: |
+          set -euo pipefail
+          if [[ "$DEPLOY_ENABLED" != true ]]; then
+            echo "::notice::Destino ainda não provisionado; nenhum deploy executado."
+            echo "Destino não provisionado. Testes passaram, mas nenhum deploy foi executado." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          : "${DEPLOY_KEY:?Chave de deploy ausente}"
+          : "${KNOWN_HOSTS:?Chave pública do servidor ausente}"
+          [[ "$GITHUB_SHA" =~ ^([a-f0-9]{40}|[a-f0-9]{64})$ ]]
+          [[ "$VPS_HOST" =~ ^[A-Za-z0-9][A-Za-z0-9.-]*$ ]]
+          [[ "$VPS_PORT" =~ ^[0-9]{1,5}$ ]]
+          umask 077
+          p=$(mktemp -d "$RUNNER_TEMP/mso-landpage.XXXXXX")
+          trap 'rm -f -- "$p/key" "$p/hosts" "$p/result"; rmdir -- "$p"' EXIT
+          printf '%s\n' "$DEPLOY_KEY" | tr -d '\r' > "$p/key"
+          printf '%s\n' "$KNOWN_HOSTS" | tr -d '\r' > "$p/hosts"
+          unset DEPLOY_KEY KNOWN_HOSTS
+          ssh -F /dev/null -nT -p "$VPS_PORT" -i "$p/key" \
+            -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=20 \
+            -o ServerAliveCountMax=3 -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes -o UpdateHostKeys=no \
+            -o "UserKnownHostsFile=$p/hosts" -o GlobalKnownHostsFile=/dev/null \
+            -o HostKeyAlgorithms=ssh-ed25519 -o ForwardAgent=no \
+            -o ClearAllForwardings=yes "mso-landpage@$VPS_HOST" "deploy-landing $GITHUB_SHA" | tee "$p/result"
+          grep -Fx "MSO_LANDING_DEPLOYED:$GITHUB_SHA" "$p/result"
+          printf 'Revisão implantada: `%s`\n' "$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
