@@ -15,19 +15,19 @@ jobs:
       ((github.ref == 'refs/heads/develop' && vars.LANDING_ENABLE_HOMOLOGACAO == 'true') ||
       (github.ref == 'refs/heads/main' && vars.LANDING_ENABLE_PRODUCAO == 'true'))
     permissions: {}
-    environment: ${{ github.ref == 'refs/heads/main' && 'producao-landpage' || 'homologacao-landpage' }}
+    environment: ${{ github.ref == 'refs/heads/main' && 'producao-landpage' || 'hml-landpage' }}
     concurrency:
-      group: ${{ github.ref == 'refs/heads/main' && 'deploy-prod-landpage' || 'deploy-hml-landpage' }}
+      group: ${{ github.ref == 'refs/heads/main' && 'deploy-prod-landpage' || 'deploy-develop-landpage' }}
       cancel-in-progress: false
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - name: Implantar exatamente a revisão testada
         env:
-          DEPLOY_KEY: ${{ secrets.LANDING_DEPLOY_KEY }}
-          KNOWN_HOSTS: ${{ secrets.LANDING_KNOWN_HOSTS }}
-          VPS_HOST: ${{ secrets.LANDING_HOST }}
-          VPS_PORT: ${{ vars.LANDING_PORT }}
+          DEPLOY_KEY: ${{ secrets[github.ref == 'refs/heads/main' && 'LANDING_DEPLOY_KEY' || 'HML_LANDING_KEY'] }}
+          KNOWN_HOSTS: ${{ secrets[github.ref == 'refs/heads/main' && 'LANDING_KNOWN_HOSTS' || 'HML_LANDING_KNOWN_HOSTS'] }}
+          VPS_HOST: ${{ secrets[github.ref == 'refs/heads/main' && 'LANDING_HOST' || 'HML_LANDING_HOST'] }}
+          VPS_PORT: ${{ vars[github.ref == 'refs/heads/main' && 'LANDING_PORT' || 'HML_LANDING_PORT'] }}
           DEPLOY_ENABLED: ${{ vars.LANDING_DEPLOY_ENABLED }}
         run: |
           set -euo pipefail
