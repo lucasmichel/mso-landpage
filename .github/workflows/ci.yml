@@ -1,0 +1,44 @@
+name: CI da landing
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PUBLIC_BASE_DOMAIN: localhost
+      LANDPAGE_INDEXABLE: 'false'
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+      - name: Preparar Docker rootless no runner descartável
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq uidmap slirp4netns dbus-user-session docker-ce-rootless-extras
+          sudo systemctl stop docker.socket docker.service
+          sudo loginctl enable-linger "$(id -un)"
+          export XDG_RUNTIME_DIR="/run/user/$(id -u)"
+          export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
+          for _ in {1..30}; do
+            systemctl --user show-environment >/dev/null 2>&1 && break
+            sleep 1
+          done
+          dockerd-rootless-setuptool.sh install --force
+          docker --context rootless info --format '{{range .SecurityOptions}}{{println .}}{{end}}' | grep -qx name=rootless
+          printf 'DOCKER_CONTEXT=rootless\nXDG_RUNTIME_DIR=%s\n' "$XDG_RUNTIME_DIR" >> "$GITHUB_ENV"
+      - name: Testar o Compose da landing
+        run: |
+          docker compose config -q
+          docker compose up -d --build --wait --wait-timeout 180
+          curl -fsS --retry 10 --retry-connrefused --max-time 10 http://localhost:13300/ -o "$RUNNER_TEMP/landing.html"
+          grep -qi noindex "$RUNNER_TEMP/landing.html"
+          test "$(curl -sS --max-time 10 -H 'Host: nao-configurado.invalid' -o /dev/null -w '%{http_code}' http://127.0.0.1:13300/)" = 404
+      - name: Remover ambiente descartável
+        if: always() && env.DOCKER_CONTEXT == 'rootless'
+        run: docker compose down
