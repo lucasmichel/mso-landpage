@@ -1,0 +1,102 @@
+name: deploy-hml
+on:
+  pull_request:
+    branches: [develop]
+  push:
+    branches: [develop]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PUBLIC_BASE_DOMAIN: localhost
+      LANDPAGE_INDEXABLE: 'false'
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+      - name: Preparar Docker rootless no runner descartável
+        run: |
+          sudo apt-get update -qq
+          if ! apt-cache policy docker-ce-rootless-extras | grep -Eq 'Candidate: [0-9]'; then
+            . /etc/os-release
+            sudo install -d -m 0755 /etc/apt/keyrings
+            key="$RUNNER_TEMP/docker.asc"
+            curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o "$key"
+            gpg --batch --show-keys --with-colons "$key" | awk -F: '$1=="fpr"{print $10; exit}' | grep -qx 9DC858229FC7DD38854AE2D88D81803C0EBFCD88
+            sudo install -m 0644 "$key" /etc/apt/keyrings/mso-landing-docker.asc
+            printf 'deb [arch=%s signed-by=/etc/apt/keyrings/mso-landing-docker.asc] https://download.docker.com/linux/ubuntu %s stable\n' "$(dpkg --print-architecture)" "$VERSION_CODENAME" | sudo tee /etc/apt/sources.list.d/mso-landing-docker.list >/dev/null
+            sudo apt-get update -qq
+          fi
+          sudo apt-get install -y -qq uidmap slirp4netns dbus-user-session docker-ce-rootless-extras
+          sudo systemctl stop docker.socket docker.service
+          sudo loginctl enable-linger "$(id -un)"
+          export XDG_RUNTIME_DIR="/run/user/$(id -u)"
+          export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
+          for _ in {1..30}; do
+            systemctl --user show-environment >/dev/null 2>&1 && break
+            sleep 1
+          done
+          dockerd-rootless-setuptool.sh install --force
+          docker --context rootless info --format '{{range .SecurityOptions}}{{println .}}{{end}}' | grep -qx name=rootless
+          printf 'DOCKER_CONTEXT=rootless\nXDG_RUNTIME_DIR=%s\n' "$XDG_RUNTIME_DIR" >> "$GITHUB_ENV"
+      - name: Testar o Compose da landing
+        run: |
+          docker compose config -q
+          docker compose up -d --build --wait --wait-timeout 180
+          curl -fsS --retry 10 --retry-connrefused --max-time 10 http://localhost:13300/ -o "$RUNNER_TEMP/landing.html"
+          grep -qi noindex "$RUNNER_TEMP/landing.html"
+          test "$(curl -sS --max-time 10 -H 'Host: nao-configurado.invalid' -o /dev/null -w '%{http_code}' http://127.0.0.1:13300/)" = 404
+      - name: Remover ambiente descartável
+        if: always() && env.DOCKER_CONTEXT == 'rootless'
+        run: docker compose down
+  deploy:
+    name: Deploy da revisão testada
+    needs: test
+    if: >-
+      github.event_name == 'push' && github.repository == 'lucasmichel/mso-landpage' &&
+      github.ref == 'refs/heads/develop' && vars.LANDING_ENABLE_HOMOLOGACAO == 'true'
+    permissions: {}
+    environment: hml-landpage
+    concurrency:
+      group: deploy-develop-landpage
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Implantar exatamente a revisão testada
+        env:
+          DEPLOY_KEY: ${{ secrets.HML_LANDING_KEY }}
+          KNOWN_HOSTS: ${{ secrets.HML_LANDING_KNOWN_HOSTS }}
+          VPS_HOST: ${{ secrets.HML_LANDING_HOST }}
+          VPS_PORT: ${{ vars.HML_LANDING_PORT }}
+          DEPLOY_ENABLED: ${{ vars.LANDING_DEPLOY_ENABLED }}
+        run: |
+          set -euo pipefail
+          if [[ "$DEPLOY_ENABLED" != true ]]; then
+            echo "::notice::Destino ainda não provisionado; nenhum deploy executado."
+            echo "Destino não provisionado. Testes passaram, mas nenhum deploy foi executado." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          : "${DEPLOY_KEY:?Chave de deploy ausente}"
+          : "${KNOWN_HOSTS:?Chave pública do servidor ausente}"
+          [[ "$GITHUB_SHA" =~ ^([a-f0-9]{40}|[a-f0-9]{64})$ ]]
+          [[ "$VPS_HOST" =~ ^[A-Za-z0-9][A-Za-z0-9.-]*$ ]]
+          [[ "$VPS_PORT" =~ ^[0-9]{1,5}$ ]]
+          umask 077
+          p=$(mktemp -d "$RUNNER_TEMP/mso-landpage.XXXXXX")
+          trap 'rm -f -- "$p/key" "$p/hosts" "$p/result"; rmdir -- "$p"' EXIT
+          printf '%s\n' "$DEPLOY_KEY" | tr -d '\r' > "$p/key"
+          printf '%s\n' "$KNOWN_HOSTS" | tr -d '\r' > "$p/hosts"
+          unset DEPLOY_KEY KNOWN_HOSTS
+          ssh -F /dev/null -nT -p "$VPS_PORT" -i "$p/key" \
+            -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=20 \
+            -o ServerAliveCountMax=3 -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes -o UpdateHostKeys=no \
+            -o "UserKnownHostsFile=$p/hosts" -o GlobalKnownHostsFile=/dev/null \
+            -o HostKeyAlgorithms=ssh-ed25519 -o ForwardAgent=no \
+            -o ClearAllForwardings=yes "mso-landpage@$VPS_HOST" "deploy-landing $GITHUB_SHA" | tee "$p/result"
+          grep -Fx "MSO_LANDING_DEPLOYED:$GITHUB_SHA" "$p/result"
+          printf 'Revisão implantada: `%s`\n' "$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
