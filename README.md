@@ -43,8 +43,6 @@ Atividade em andamento: `14/ATV-002` no repositório principal. Este é um check
 
 O workflow **CI da landing** compila e testa este repositório em runner descartável: HTTP 200 na página inicial, `noindex` e HTTP 404 para host inesperado. Não faz deploy nem acessa segredos.
 
-O workflow **Deploy privado da landing** é manual, somente da `main` deste repositório. Antes de habilitar, proteja o environment `hml-landpage` para aceitar só a `main`, cadastre a chave exclusiva de deploy e a chave pública verificada do servidor, configure o endereço e a porta de SSH. O servidor aceita apenas a operação restrita `deploy-landing`; ele fixa a revisão autorizada, não confia no SHA enviado pelo runner. Não reutilize chave do Cérebro nem chave pessoal. Sem cadastro de credenciais novas, o workflow contínua indisponível e a implantação existente não é alterada. Sem publicação de DNS ou alteração no firewall.
-
 ### Entrega contínua por branch
 
 - Push em `develop`: testa e encaminha para `hml-landpage`.
@@ -52,4 +50,4 @@ O workflow **Deploy privado da landing** é manual, somente da `main` deste repo
 - Cada destino usa conta/chave/host independentes e revisão do responsável no GitHub. A entrega não usa segredos do outro ambiente. Enquanto o destino não estiver preparado, os testes são executados mas não há publicação.
 - Para ativar, o responsável deve proteger o environment com a branch exata e revisor, cadastrar `LANDING_DEPLOY_KEY`, `LANDING_KNOWN_HOSTS`, `LANDING_HOST` e a variável `LANDING_PORT`, e configurar o comando restrito no servidor. O servidor deve aceitar somente a revisão exata autorizada (`deploy-landing SHA`) e responder `MSO_LANDING_DEPLOYED:SHA` após validar a revisão realmente implantada. O antigo comando sem SHA **não** serve para este fluxo.
 - Só então configure a variável de environment `LANDING_DEPLOY_ENABLED=true` e a variável de repositório correspondente: `LANDING_ENABLE_HOMOLOGACAO=true` ou `LANDING_ENABLE_PRODUCAO=true`. Sem esses controles, o deploy fica bloqueado. Nunca use credencial de homologação em produção.
-- O workflow manual anterior de prévia fica durante a transição; ele não publica por push. Develop reaproveita os segredos HML_LANDING_KEY, HML_LANDING_KNOWN_HOSTS, HML_LANDING_HOST e HML_LANDING_PORT (variável) já aprovados. O servidor verifica que o SHA coincide com a ponta do develop no repositório oficial; revisões ultrapassadas são recusadas.
+- O fluxo da landing por develop usa os segredos HML_LANDING_KEY, HML_LANDING_KNOWN_HOSTS, HML_LANDING_HOST e HML_LANDING_PORT (variável) já aprovados. O servidor verifica que o SHA coincide com a ponta do develop no repositório oficial; revisões ultrapassadas são recusadas.
