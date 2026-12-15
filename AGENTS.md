@@ -16,6 +16,13 @@
 
 Antes de mudar stack, roteamento ou metadados, leia `../meuSistemaOnline/meuSistemaOnline/docs/15-processo-convencoes-engenharia/STACK_FRONTEND.md` e o documento de arquitetura correspondente.
 
+## Branches e ambientes
+
+- Use apenas `develop` e `main` como branches permanentes da aplicação. Desenvolvimento acontece localmente; branch temporária organiza revisão, não define ambiente.
+- Decida antes do push: `develop` roda CI e pode implantar em `hml-landpage`; `main` é promoção deliberada para `producao-landpage`, nunca limpeza de branches. Não desative guardas ou pule CI para adiantar integração.
+- Após integrar uma branch temporária, confira que seus commits ou conteúdo foram preservados e que o CI terminou. Só então remova a branch. Se houver replay ou squash, compare o conteúdo antes de excluir.
+- Siga o [fluxo canônico do MSO](https://github.com/lucasmichel/meuSistemaOnline/blob/develop/docs/11-devops-cicd-versionamento/PROMOCAO_AMBIENTES.md).
+
 ## Design e qualidade visual
 
 - Consulte `DESIGN.md` para os tokens e padrões visuais deste checkout. Ele descreve o estado inicial e os critérios de evolução, não aprova conteúdo comercial nem publicação.

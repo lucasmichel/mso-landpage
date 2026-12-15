@@ -38,15 +38,21 @@ A página institucional local apresenta a proposta da MSO para microempresas e p
 
 Atividade em andamento: `14/ATV-002` no repositório principal. Este é um checkout Git independente com remoto SSH configurado. DNS, certificado, roteamento de produção e publicação do site continuam pendentes.
 
-## CI e homologação privada
+## CI e promoção por ambiente
 
-O workflow **CI da landing** compila e testa este repositório em runner descartável: HTTP 200 na página inicial, `noindex` e HTTP 404 para host inesperado. Não faz deploy nem acessa segredos.
+As únicas branches permanentes da Landing são `develop` e `main`. Desenvolvimento acontece no checkout local; uma branch temporária serve para revisão e testes, não é um ambiente de deploy. Prefira uma branch temporária por mudança. Encerre-a só depois de conferir que a revisão integrada preserva o conteúdo e as verificações passaram, especialmente após squash ou cherry-pick.
 
-### Entrega contínua por branch
+| Ambiente | Gatilho | Destino |
+| --- | --- | --- |
+| Desenvolvimento | Compose rootless no checkout local | Loopback, sem deploy em servidor |
+| Homologação | Push em `develop`, após o job de testes | `hml-landpage`, com aprovação no environment |
+| Produção | Promoção deliberada para `main`, após o job de testes | `producao-landpage`, com controles e credenciais próprios |
 
-- Push em `develop`: testa e encaminha para `hml-landpage`.
-- Push em `main`: testa e encaminha para `producao-landpage`.
-- Cada destino usa conta/chave/host independentes e revisão do responsável no GitHub. A entrega não usa segredos do outro ambiente. Enquanto o destino não estiver preparado, os testes são executados mas não há publicação.
-- Para ativar, o responsável deve proteger o environment com a branch exata e revisor, cadastrar `LANDING_DEPLOY_KEY`, `LANDING_KNOWN_HOSTS`, `LANDING_HOST` e a variável `LANDING_PORT`, e configurar o comando restrito no servidor. O servidor deve aceitar somente a revisão exata autorizada (`deploy-landing SHA`) e responder `MSO_LANDING_DEPLOYED:SHA` após validar a revisão realmente implantada. O antigo comando sem SHA **não** serve para este fluxo.
-- Só então configure a variável de environment `LANDING_DEPLOY_ENABLED=true` e a variável de repositório correspondente: `LANDING_ENABLE_HOMOLOGACAO=true` ou `LANDING_ENABLE_PRODUCAO=true`. Sem esses controles, o deploy fica bloqueado. Nunca use credencial de homologação em produção.
-- O fluxo da landing por develop usa os segredos HML_LANDING_KEY, HML_LANDING_KNOWN_HOSTS, HML_LANDING_HOST e HML_LANDING_PORT (variável) já aprovados. O servidor verifica que o SHA coincide com a ponta do develop no repositório oficial; revisões ultrapassadas são recusadas.
+Os workflows permanentes são `deploy-hml` e `deploy-prod`. O teste compila a Landing em runner descartável e confere HTTP 200, `noindex` e HTTP 404 para host inesperado. O pull request para `develop` aciona os testes de homologação sem deploy. Como o push em `develop` pode acionar publicação mesmo ao alterar só documentação, valide a janela antes de integrar; não use `[skip ci]` como substituto do fluxo.
+
+Cada environment deve permitir só a branch correspondente e aplicar a aprovação configurada. O destino usa conta, porta e chaves independentes; o comando restrito `deploy-landing SHA` só deve aceitar a revisão autorizada e sinalizar sucesso com `MSO_LANDING_DEPLOYED:SHA` após verificar o runtime.
+
+- Homologação: variável de repositório `LANDING_ENABLE_HOMOLOGACAO`, variável de environment `LANDING_DEPLOY_ENABLED`, secrets `HML_LANDING_KEY`, `HML_LANDING_KNOWN_HOSTS`, `HML_LANDING_HOST` e variável `HML_LANDING_PORT`.
+- Produção: variável de repositório `LANDING_ENABLE_PRODUCAO`, variável de environment `LANDING_DEPLOY_ENABLED`, secrets `LANDING_DEPLOY_KEY`, `LANDING_KNOWN_HOSTS`, `LANDING_HOST` e variável `LANDING_PORT`. Nunca reutilize credenciais de homologação.
+
+Referência: [promoção de ambientes no MSO](https://github.com/lucasmichel/meuSistemaOnline/blob/develop/docs/11-devops-cicd-versionamento/PROMOCAO_AMBIENTES.md).
