@@ -1,16 +1,20 @@
 # mso-landpage
 
-Serviço Next.js independente e containerizado para páginas públicas do Meu Sistema Online: institucional, comercial dos produtos e páginas de clientes que tenham conteúdo público próprio aprovado.
+Site institucional do Meu Sistema Online: um serviço Next.js independente e containerizado para apresentar a empresa, seus serviços e canais de contato. A página pode direcionar visitantes aos sites dos produtos, mas não renderiza nem administra as páginas comerciais ou vitrines deles no desenho-alvo.
 
-## Hosts planejados
+## Limite entre as aplicações
 
-| Host | Conteúdo | Estado |
-|---|---|---|
-| `meusistemaonline.app.br` | Página institucional da MSO | Domínio em aquisição; conteúdo e publicação pendentes |
-| `automovel.meusistemaonline.app.br` | Página comercial do Automóvel | Pendente de conteúdo aprovado |
-| `<cliente>.automovel.meusistemaonline.app.br` | Página pública do cliente | Pendente de fonte de dados e aprovação individual |
+| Host planejado | Responsabilidade |
+|---|---|
+| `meusistemaonline.app.br` | Site institucional da empresa, neste repositório. |
+| `automovel.meusistemaonline.app.br` | Landing comercial do Automóvel, mantida pelo próprio satélite. |
+| `<cliente>.automovel.meusistemaonline.app.br` | Vitrine pública personalizável do lojista, servida pelo satélite Automóvel e gerida por usuário autorizado na administração do tenant. |
+| `admin.automovel.meusistemaonline.app.br` | Administração autenticada do satélite Automóvel, não uma vitrine pública. |
+| `cerebro.meusistemaonline.app.br` | Acesso ao Cérebro, fora deste serviço. |
 
-O Cérebro fica em `cerebro.meusistemaonline.app.br`; a administração do Automóvel fica em `admin.automovel.meusistemaonline.app.br`. Esses hosts não são atendidos por este serviço. A configuração real de DNS/TLS e borda está pendente e não deve ser inferida deste checkout. Consulte a documentação canônica em `../meuSistemaOnline/meuSistemaOnline/docs/01-infraestrutura/INFRAESTRUTURA.md` e `../meuSistemaOnline/meuSistemaOnline/docs/14-produto-descoberta/atividades/ATV-002-mso-landpage-container-dominios.md`.
+O lojista configura e publica apenas o conteúdo da sua própria vitrine. O satélite resolve o tenant e restringe no servidor o que pode ser editado ou publicado. O site institucional não armazena conteúdo de vitrine e não depende de dados internos de clientes.
+
+Os hosts são parte do desenho, não evidência de configuração de DNS, TLS ou roteamento. A referência canônica está no checkout irmão, em `../meuSistemaOnline/meuSistemaOnline/docs/01-infraestrutura/INFRAESTRUTURA.md` e `../meuSistemaOnline/meuSistemaOnline/docs/14-produto-descoberta/atividades/ATV-002-mso-landpage-container-dominios.md`.
 
 ## Execução local
 
@@ -24,16 +28,11 @@ export LANDPAGE_INDEXABLE=false
 docker compose up -d --build
 ```
 
-Abra a página institucional em <http://localhost:13300/>. Para consultar o placeholder do produto:
-
-```sh
-curl -H 'Host: localhost' http://127.0.0.1:13300/
-curl -H 'Host: automovel.localhost' http://127.0.0.1:13300/
-```
+Abra a página institucional em <http://localhost:13300/>. Teste a resposta com `curl -fsS http://localhost:13300/`.
 
 O nome do projeto Compose é `mso-landpage`; os containers, imagens e redes criados por ele usam esse prefixo. Para parar e remover os containers e a rede local, execute `docker compose down` no mesmo checkout, mantendo `DOCKER_CONTEXT=rootless` e `MSO_WSL_ROOTLESS=1`.
 
-A página institucional local apresenta a proposta da MSO para microempresas e profissionais autônomos de Moreno e região. A página do produto permanece como placeholder; hosts de cliente retornam 404 até que a origem do conteúdo público e a aprovação estejam implementadas. A indexação permanece desligada por padrão. Para produção, falta gerar e versionar `pnpm-lock.yaml`, concluir a aprovação de conteúdo e metadados, criar o roteamento da borda e validar certificado, DNS, sitemap e indexação.
+A página institucional local apresenta a proposta da MSO para microempresas e profissionais autônomos de Moreno e região. O runtime atual ainda contém o protótipo legado do host de produto (por exemplo, `automovel.localhost`); hosts de cliente retornam 404. Não use o protótipo para publicar páginas comerciais ou de lojistas. Retirá-lo e ligar os hosts ao satélite exigem uma migração futura explícita; esta documentação não altera o runtime. A indexação permanece desligada por padrão. Para produção, falta gerar e versionar `pnpm-lock.yaml`, concluir a aprovação de conteúdo e metadados, criar o roteamento da borda e validar certificado, DNS, sitemap e indexação.
 
 ## Estado
 
