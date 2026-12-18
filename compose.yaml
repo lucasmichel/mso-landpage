@@ -7,6 +7,7 @@ services:
       dockerfile: docker/Dockerfile
     environment:
       NODE_ENV: production
+      LANDPAGE_ENV: ${LANDPAGE_ENV:-desenvolvimento}
       PUBLIC_BASE_DOMAIN: ${PUBLIC_BASE_DOMAIN:-meusistemaonline.app.br}
       PRODUCT_HOST_LABEL: ${PRODUCT_HOST_LABEL:-automovel}
       LANDPAGE_INDEXABLE: ${LANDPAGE_INDEXABLE:-false}

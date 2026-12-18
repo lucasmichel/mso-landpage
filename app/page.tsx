@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 import { LandingEffects } from '@/components/landing-effects';
 import { AudienceArt, ServiceIcon, WorkflowArt } from '@/components/section-art';
 import { MsoLandpageAnchor } from '@/components/mso-landpage-anchor';
-import { canonicalUrl, isIndexable, resolvePublicSite } from '@/lib/public-host';
+import { canonicalUrl, isHomologation, isIndexable, resolvePublicSite } from '@/lib/public-host';
 
 const whatsappUrl = 'https://wa.me/5581993031302';
 
@@ -23,15 +23,16 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 
   const indexable = isIndexable(site);
+  const canonical = isHomologation() ? undefined : canonicalUrl(site);
   return {
     title: site.title,
     description: site.description,
-    alternates: { canonical: canonicalUrl(site) },
+    ...(canonical ? { alternates: { canonical } } : {}),
     robots: { index: indexable, follow: indexable },
     openGraph: {
       type: 'website',
       locale: 'pt_BR',
-      url: canonicalUrl(site),
+      ...(canonical ? { url: canonical } : {}),
       siteName: 'Meu Sistema Online',
       title: site.title,
       description: site.description,
@@ -50,6 +51,10 @@ function CompanyLandingPage() {
       <LandingEffects />
       <MsoLandpageAnchor className="skip-link" href="#conteudo">Pular para o conteúdo</MsoLandpageAnchor>
 
+      {isHomologation() && (
+        <p className="homologation-banner">Ambiente de homologação — página em teste, não é o site oficial</p>
+      )}
+
       <header className="site-header">
         <div className="site-header__inner">
           <MsoLandpageAnchor className="wordmark" href="#inicio" ariaLabel="Meu Sistema Online — início">
@@ -66,7 +71,7 @@ function CompanyLandingPage() {
       <main id="conteudo" tabIndex={-1}>
         <section className="hero section-wrap" id="inicio" tabIndex={-1} aria-labelledby="hero-title">
           <div className="hero__copy">
-            <p className="location-line"><span aria-hidden="true" /> Atendemos em Moreno e região</p>
+            <p className="location-line"><span aria-hidden="true" /> Tecnologia para pequenos negócios</p>
             <h1 id="hero-title">Sistema sob medida, automações, sites e apps.</h1>
             <p className="hero__description">Tudo para atender às suas necessidades.</p>
             <div className="contact-links">
@@ -164,11 +169,15 @@ function CompanyLandingPage() {
 
           <section className="feature section-wrap" id="para-quem" tabIndex={-1} aria-labelledby="para-quem-title">
             <div className="section-intro">
-              <h2 id="para-quem-title">Feito para quem faz Moreno e região acontecer.</h2>
+              <h2 id="para-quem-title">Para quem quer simplificar o dia a dia.</h2>
               <p>
-                Atendemos desde profissionais autônomos até microempresas, clínicas, farmácias, escolas e comércios locais.
-                Criamos softwares sob medida com foco em manter a tecnologia acessível ao orçamento dos negócios da região.
+                Para clínicas, farmácias, comércios, microempresas e profissionais autônomos.
               </p>
+              <ul>
+                <li><strong>Clínicas:</strong> conciliar agenda, prontuários e relatórios mensais.</li>
+                <li><strong>Farmácias:</strong> acompanhar o estoque sem depender de várias planilhas.</li>
+                <li><strong>Comércios:</strong> organizar o atendimento e os pedidos que chegam pelo WhatsApp.</li>
+              </ul>
             </div>
             <AudienceArt />
           </section>
@@ -179,6 +188,7 @@ function CompanyLandingPage() {
         <MsoLandpageAnchor className="wordmark wordmark--footer" href="#inicio">
           <span>Meu Sistema Online</span>
         </MsoLandpageAnchor>
+        <a href={whatsappUrl} target="_blank" rel="noreferrer">Contato pelo WhatsApp</a>
       </footer>
     </div>
   );

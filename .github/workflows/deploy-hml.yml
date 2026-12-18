@@ -12,6 +12,7 @@ jobs:
     timeout-minutes: 20
     env:
       PUBLIC_BASE_DOMAIN: localhost
+      LANDPAGE_ENV: homologacao
       LANDPAGE_INDEXABLE: 'false'
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
@@ -48,6 +49,12 @@ jobs:
           docker compose up -d --build --wait --wait-timeout 180
           curl -fsS --retry 10 --retry-connrefused --max-time 10 http://localhost:13300/ -o "$RUNNER_TEMP/landing.html"
           grep -qi noindex "$RUNNER_TEMP/landing.html"
+          grep -Fq "Ambiente de homologação" "$RUNNER_TEMP/landing.html"
+          curl -fsS --max-time 10 http://localhost:13300/robots.txt -o "$RUNNER_TEMP/landing.robots"
+          grep -Fxq 'Allow: /' "$RUNNER_TEMP/landing.robots"
+          if grep -Eiq '^Disallow: /[[:space:]]*$|^Sitemap:' "$RUNNER_TEMP/landing.robots"; then exit 1; fi
+          curl -fsS --max-time 10 http://localhost:13300/sitemap.xml -o "$RUNNER_TEMP/landing.sitemap"
+          if grep -Fq '<loc>' "$RUNNER_TEMP/landing.sitemap"; then exit 1; fi
           test "$(curl -sS --max-time 10 -H 'Host: nao-configurado.invalid' -o /dev/null -w '%{http_code}' http://127.0.0.1:13300/)" = 404
       - name: Remover ambiente descartável
         if: always() && env.DOCKER_CONTEXT == 'rootless'

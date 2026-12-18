@@ -142,6 +142,16 @@ a:focus-visible {
   transform: translateY(0);
 }
 
+.homologation-banner {
+  margin: 0;
+  padding: 0.5rem 1rem;
+  background: #ffdf99;
+  color: #21160b;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-align: center;
+}
+
 .site-header {
   position: sticky;
   z-index: 20;
@@ -225,11 +235,10 @@ a:focus-visible {
 .hero {
   position: relative;
   display: grid;
-  min-height: min(52rem, calc(100svh - 5.5rem));
   grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.92fr);
   align-items: center;
   gap: clamp(2rem, 5vw, 5rem);
-  padding-block: clamp(3.5rem, 8vh, 6rem) clamp(4rem, 9vh, 7rem);
+  padding-block: clamp(2rem, 4.5vw, 4.5rem);
 }
 
 .hero__copy {
@@ -356,7 +365,7 @@ p {
 
 .hero-art {
   position: relative;
-  width: min(100%, 34rem);
+  width: min(100%, 29rem);
   aspect-ratio: 1;
   justify-self: end;
   isolation: isolate;
@@ -470,7 +479,7 @@ p {
 .process {
   display: grid;
   gap: clamp(1.5rem, 4vw, 3rem);
-  padding-block: clamp(6rem, 12vw, 11rem);
+  padding-block: clamp(2.75rem, 6vw, 5rem);
   border-top: 1px solid rgb(203 213 225 / 10%);
 }
 
@@ -564,7 +573,7 @@ p {
 
 .section-grid {
   display: grid;
-  grid-auto-rows: 1fr;
+  grid-template-rows: auto 1fr 1fr;
 }
 
 .section-grid > .process {
@@ -576,8 +585,19 @@ p {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
   gap: clamp(2rem, 6vw, 6rem);
-  padding-block: clamp(4rem, 8vw, 7rem);
+  padding-block: clamp(2.75rem, 5.5vw, 5rem);
   border-top: 1px solid rgb(203 213 225 / 14%);
+}
+
+.feature .section-intro ul {
+  margin: 0.75rem 0 0;
+  padding-inline-start: 1.25rem;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+.feature .section-intro li + li {
+  margin-block-start: 0.45rem;
 }
 
 .feature .section-intro {
@@ -990,7 +1010,7 @@ p {
     min-height: auto;
     grid-template-columns: minmax(0, 1.1fr) minmax(15rem, 0.8fr);
     gap: 1.5rem;
-    padding-block: 4.5rem 5.5rem;
+    padding-block: 3rem 3.5rem;
   }
 
   .hero h1 {
@@ -1058,11 +1078,17 @@ p {
   .hero {
     grid-template-columns: 1fr;
     gap: 0.5rem;
-    padding-block: clamp(2.5rem, 8vw, 4.5rem) 6.5rem;
+    padding-block: 1.5rem 1.75rem;
   }
 
   .hero__copy {
     max-width: 38rem;
+  }
+
+  .hero__copy .location-line,
+  .hero h1,
+  .hero__description {
+    margin-bottom: 0.8rem;
   }
 
   .hero h1 {
@@ -1075,7 +1101,7 @@ p {
   }
 
   .hero-art {
-    width: min(88vw, 25rem);
+    width: min(53vw, 15rem);
     margin: -0.25rem auto 0;
     justify-self: center;
   }
@@ -1086,7 +1112,7 @@ p {
 
   .process {
     gap: 2.25rem;
-    padding-block: 5rem;
+    padding-block: 2.5rem;
   }
 
   .section-intro h2,

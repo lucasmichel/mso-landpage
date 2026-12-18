@@ -4,9 +4,8 @@ ENV NEXT_TELEMETRY_DISABLED=1
 WORKDIR /app
 
 RUN npm install --global pnpm@12.3.4
-COPY package.json ./
-# TODO(14/ATV-002): replace with frozen install when pnpm-lock.yaml is generated.
-RUN pnpm install --no-frozen-lockfile
+COPY package.json pnpm-lock.yaml ./
+RUN pnpm install --frozen-lockfile
 
 COPY . .
 RUN pnpm build

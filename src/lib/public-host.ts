@@ -30,8 +30,8 @@ export function resolvePublicSite(requestHost: string | null | undefined): Publi
     return {
       kind: 'company',
       hostname: baseDomain,
-      title: 'Meu Sistema Online',
-      description: 'Sistemas sob medida, automações, sites e aplicativos para negócios de Moreno (PE) e região.',
+      title: 'Sistemas sob medida | Meu Sistema Online',
+      description: 'Sistemas sob medida, automações, sites e aplicativos para pequenos negócios.',
     };
   }
 
@@ -66,6 +66,10 @@ export function canonicalUrl(site: PublicSite): string {
   return `https://${site.hostname}/`;
 }
 
+export function isHomologation(): boolean {
+  return process.env.LANDPAGE_ENV === 'homologacao';
+}
+
 export function isIndexable(site: PublicSite): boolean {
-  return site.kind !== 'tenant' && process.env.LANDPAGE_INDEXABLE?.trim().toLowerCase() === 'true';
+  return !isHomologation() && site.kind !== 'tenant' && process.env.LANDPAGE_INDEXABLE?.trim().toLowerCase() === 'true';
 }
