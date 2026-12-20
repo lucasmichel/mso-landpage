@@ -24,3 +24,7 @@ Modern Web Guidance pode fornecer recomendações atuais de plataforma e acessib
 ## Entrega
 
 Liste cada problema com elemento/rota, passos para reproduzir, impacto para a pessoa usuária, evidência, correção sugerida e estado (corrigido, pendente ou não verificável). Não declare conformidade normativa com base apenas numa pontuação automatizada.
+
+## Evidência de regressão
+
+Para falha corrigida, repita no mesmo navegador, viewport e estado; registre a interação (ex.: Tab até o CTA), a expectativa e o resultado antes/depois. Distinga medições automatizadas de teste manual. Se um deles não rodou, marque o critério não verificado ou delimite explicitamente a cobertura, conforme [a ficha da Landing](../../../docs/EVIDENCIA.md).

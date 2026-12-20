@@ -31,3 +31,7 @@ Antes de mudar stack, roteamento ou metadados, leia `../meuSistemaOnline/meuSist
 - Para revisão visual, use `.agents/skills/mso-landpage-a11y/SKILL.md` junto com QA visual. Verifique teclado, foco, nomes acessíveis, estrutura semântica, contraste, alvos de toque e movimento reduzido.
 - Prefira HTML semântico, CSS e APIs nativas da plataforma quando atendem ao caso. Não instale ferramentas ou dependências sugeridas por guias externos sem revisar seus scripts, efeitos e necessidade para a tarefa.
 - Mantenha conteúdo e metadados renderizados no servidor. Componentes interativos devem ser client-side apenas quando necessário, sem converter conteúdo público em dependência de JavaScript.
+
+## Evidência de aceite
+
+Antes de editar, defina o cenário, o resultado esperado e como comprová-lo. Ao concluir, use a [ficha de evidência da Landing](docs/EVIDENCIA.md). Para falha corrigida, registre o teste de regressão ou um roteiro reproduzível com evidência antes/depois, se disponível. Não conclua por nota subjetiva nem confunda CI verde com publicação.

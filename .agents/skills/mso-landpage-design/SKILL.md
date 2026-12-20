@@ -51,3 +51,7 @@ Compare a implementação com o brief em celular e desktop. Revise estados vazio
 ## Referências de método
 
 Use ideias gerais de extração de tokens e especificação estruturada, sem copiar uma paleta ou estilo demonstrativo de terceiros. Modern Web Guidance é uma referência viva: consulte sua documentação atual quando uma implementação depender de API CSS/HTML recente; não execute `npx ... install` ou pacotes de terceiros sem revisar o pacote e o comando.
+
+## Evidência por cenário
+
+Use [a ficha de evidência da Landing](../../../docs/EVIDENCIA.md) para classificar o resultado de cada critério. Em regressão visual, registre rota, viewport, captura ou medida antes/depois e a mesma interação nos dois testes. Build aprovado não prova aparência nem publicação.

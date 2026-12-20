@@ -45,3 +45,7 @@ Especifique nome de arquivo, formato, dimensões/proporção alvo, ponto focal/c
 Antes de usar qualquer serviço de geração, integração, skill ou CLI, confira disponibilidade, política, termos, custo e o que será enviado ao serviço. Não instale nem execute ferramentas de geração sem revisar o comando e suas permissões. Não envie conteúdo confidencial, dados de cliente ou materiais sem direitos de uso.
 
 Na revisão, verifique a composição renderizada no desktop e celular, recorte, contraste do texto sobre mídia, compressão, carregamento, movimento reduzido e alternativa sem mídia.
+
+## Evidência da revisão
+
+Registre no [aceite da Landing](../../../docs/EVIDENCIA.md) a fonte/licença, a comparação do recorte nas larguras testadas e a alternativa estática ou sem mídia, quando aplicável. Renderização local não prova que o novo ativo está publicado.
