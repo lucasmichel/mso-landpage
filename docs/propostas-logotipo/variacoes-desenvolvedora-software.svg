@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120" role="img" aria-labelledby="title description">
+  <title id="title">Seis variações de logotipo para Meu Sistema Online</title>
+  <desc id="description">Três símbolos M em fluxo e três wordmarks tipográficos pensados para uma empresa desenvolvedora de software.</desc>
+  <defs>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF5E3A"/>
+      <stop offset="1" stop-color="#FF9900"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#211A2A"/>
+      <stop offset="1" stop-color="#191420"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1120" fill="#0E0B16"/>
+  <circle cx="1455" cy="-15" r="330" fill="#FF5E3A" opacity=".045"/>
+  <text x="72" y="65" fill="#FF7657" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" letter-spacing="2">MEU SISTEMA ONLINE · EXPLORAÇÃO DE LOGOTIPO</text>
+  <text x="72" y="119" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="700" letter-spacing="-1">Variações para uma empresa desenvolvedora de software</text>
+  <text x="72" y="153" fill="#CBD5E1" font-family="Arial, Helvetica, sans-serif" font-size="17">3 símbolos “M em fluxo” + 3 wordmarks tipográficos · estudos originais em vetor</text>
+
+  <!-- 01: M de lógica -->
+  <g>
+    <rect x="56" y="184" width="476" height="390" rx="22" fill="url(#card)" stroke="#475569" stroke-opacity=".56"/>
+    <text x="86" y="224" fill="#FF7657" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="1.6">M EM FLUXO · 01</text>
+    <text x="86" y="258" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700">M de lógica</text>
+    <text x="86" y="284" fill="#94A3B8" font-family="Arial, Helvetica, sans-serif" font-size="14">Traços e pontos formam uma estrutura única.</text>
+    <path d="M86 305H502" stroke="#475569" stroke-opacity=".5"/>
+    <g transform="translate(91 374)">
+      <path d="M6 68V14L34 45L62 14V68" fill="none" stroke="url(#accent)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M62 43L77 28" fill="none" stroke="#FF9900" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="6" cy="14" r="4" fill="#FF7657"/><circle cx="34" cy="45" r="4" fill="#FF9900"/><circle cx="77" cy="28" r="5" fill="#FF9900"/>
+    </g>
+    <text x="190" y="423" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" letter-spacing="-.6"><tspan>Meu Sistema </tspan><tspan fill="#FF7657">Online</tspan></text>
+    <text x="86" y="504" fill="#CBD5E1" font-family="Arial, Helvetica, sans-serif" font-size="14">Nodos nos encontros dão leitura de lógica</text>
+    <text x="86" y="526" fill="#CBD5E1" font-family="Arial, Helvetica, sans-serif" font-size="14">e construção de software.</text>
+  </g>
+
+  <!-- 02: M modular -->
+  <g>
+    <rect x="562" y="184" width="476" height="390" rx="22" fill="url(#card)" stroke="#475569" stroke-opacity=".56"/>
+    <text x="592" y="224" fill="#FF7657" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="1.6">M EM FLUXO · 02</text>
+    <text x="592" y="258" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700">M modular</text>
+    <text x="592" y="284" fill="#94A3B8" font-family="Arial, Helvetica, sans-serif" font-size="14">Blocos organizados desenham a inicial.</text>
+    <path d="M592 305H1008" stroke="#475569" stroke-opacity=".5"/>
+    <g transform="translate(600 369)">
+      <rect x="0" y="0" width="13" height="13" rx="3" fill="#FF5E3A"/><rect x="68" y="0" width="13" height="13" rx="3" fill="#FF9900"/>
+      <rect x="0" y="17" width="13" height="13" rx="3" fill="#FF7657"/><rect x="17" y="17" width="13" height="13" rx="3" fill="#FF5E3A"/><rect x="51" y="17" width="13" height="13" rx="3" fill="#FF9900"/><rect x="68" y="17" width="13" height="13" rx="3" fill="#FF7657"/>
+      <rect x="0" y="34" width="13" height="13" rx="3" fill="#FF5E3A"/><rect x="34" y="34" width="13" height="13" rx="3" fill="#FF9900"/><rect x="68" y="34" width="13" height="13" rx="3" fill="#FF5E3A"/>
+      <rect x="0" y="51" width="13" height="13" rx="3" fill="#FF7657"/><rect x="68" y="51" width="13" height="13" rx="3" fill="#FF9900"/>
+      <rect x="0" y="68" width="13" height="13" rx="3" fill="#FF5E3A"/><rect x="68" y="68" width="13" height="13" rx="3" fill="#FF7657"/>
+    </g>
+    <text x="712" y="423" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" letter-spacing="-.6"><tspan>Meu Sistema </tspan><tspan fill="#FF7657">Online</tspan></text>
+    <text x="592" y="504" fill="#CBD5E1" font-family="Arial, Helvetica, sans-serif" font-size="14">Uma forma compacta que pode funcionar</text>
+    <text x="592" y="526" fill="#CBD5E1" font-family="Arial, Helvetica, sans-serif" font-size="14">como ícone do site e da empresa.</text>
+  </g>
+
+  <!-- 03: M em camadas -->
+  <g>
+    <rect x="1068" y="184" width="476" height="390" rx="22" fill="url(#card)" stroke="#475569" stroke-opacity=".56"/>
+    <text x="1098" y="224" fill="#FF7657" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="1.6">M EM FLUXO · 03</text>
+    <text x="1098" y="258" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700">M em camadas</text>
+    <text x="1098" y="284" fill="#94A3B8" font-family="Arial, Helvetica, sans-serif" font-size="14">Linhas paralelas sugerem construção estruturada.</text>
+    <path d="M1098 305H1514" stroke="#475569" stroke-opacity=".5"/>
+    <g transform="translate(1105 373)">
+      <path d="M4 61V14L29 41L54 14V61" fill="none" stroke="#FF5E3A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M17 61V28L29 41L41 28V61" fill="none" stroke="#FF9900" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="54" cy="14" r="4" fill="#FF9900"/>
+    </g>
+    <text x="1193" y="423" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" letter-spacing="-.6"><tspan>Meu Sistema </tspan><tspan fill="#FF7657">Online</tspan></text>
+    <text x="1098" y="504" fill="#CBD5E1" font-family="Arial, Helvetica, sans-serif" font-size="14">Duas linhas conectadas reforçam a ideia</text>
+    <text x="1098" y="526" fill="#CBD5E1" font-family="Arial, Helvetica, sans-serif" font-size="14">de projeto e organização técnica.</text>
+  </g>
+
+  <!-- 04: Wordmark monoespaçado -->
+  <g>
+    <rect x="56" y="596" width="476" height="390" rx="22" fill="url(#card)" stroke="#475569" stroke-opacity=".56"/>
+    <text x="86" y="636" fill="#FF7657" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="1.6">WORDMARK · 01</text>
+    <text x="86" y="670" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700">Código discreto</text>
+    <text x="86" y="696" fill="#94A3B8" font-family="Arial, Helvetica, sans-serif" font-size="14">Monoespaçada com cursor de terminal.</text>
+    <path d="M86 717H502" stroke="#475569" stroke-opacity=".5"/>
+    <text x="89" y="824" fill="#FFFFFF" font-family="Courier New, monospace" font-size="22" font-weight="700" letter-spacing="-1.1"><tspan>Meu Sistema </tspan><tspan fill="#FF7657">Online</tspan></text>
+    <rect x="421" y="805" width="4" height="25" rx="2" fill="#FF9900"/>
+    <text x="86" y="916" fill="#CBD5E1" font-family="Arial, Helvetica, sans-serif" font-size="14">Um aceno à programação, mantendo o nome</text>
+    <text x="86" y="938" fill="#CBD5E1" font-family="Arial, Helvetica, sans-serif" font-size="14">da empresa como elemento principal.</text>
+  </g>
+
+  <!-- 05: Wordmark em níveis -->
+  <g>
+    <rect x="562" y="596" width="476" height="390" rx="22" fill="url(#card)" stroke="#475569" stroke-opacity=".56"/>
+    <text x="592" y="636" fill="#FF7657" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="1.6">WORDMARK · 02</text>
+    <text x="592" y="670" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700">Hierarquia técnica</text>
+    <text x="592" y="696" fill="#94A3B8" font-family="Arial, Helvetica, sans-serif" font-size="14">Nome organizado em dois níveis.</text>
+    <path d="M592 717H1008" stroke="#475569" stroke-opacity=".5"/>
+    <text x="625" y="798" fill="#CBD5E1" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="500" letter-spacing="2.2">MEU</text>
+    <text x="625" y="835" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" letter-spacing="-.9">SISTEMA</text>
+    <text x="626" y="865" fill="#FF7657" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" letter-spacing="4">ONLINE</text>
+    <path d="M627 879H754" stroke="url(#accent)" stroke-width="2" stroke-linecap="round"/>
+    <text x="592" y="916" fill="#CBD5E1" font-family="Arial, Helvetica, sans-serif" font-size="14">Uma assinatura firme, com “Sistema”</text>
+    <text x="592" y="938" fill="#CBD5E1" font-family="Arial, Helvetica, sans-serif" font-size="14">como palavra de maior peso visual.</text>
+  </g>
+
+  <!-- 06: Wordmark geométrico -->
+  <g>
+    <rect x="1068" y="596" width="476" height="390" rx="22" fill="url(#card)" stroke="#475569" stroke-opacity=".56"/>
+    <text x="1098" y="636" fill="#FF7657" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="1.6">WORDMARK · 03</text>
+    <text x="1098" y="670" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700">Institucional geométrico</text>
+    <text x="1098" y="696" fill="#94A3B8" font-family="Arial, Helvetica, sans-serif" font-size="14">Nome em uma linha e separação precisa.</text>
+    <path d="M1098 717H1514" stroke="#475569" stroke-opacity=".5"/>
+    <text x="1101" y="824" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" letter-spacing=".3">MEU SISTEMA</text>
+    <path d="M1252 797V834" stroke="#FF5E3A" stroke-width="2"/>
+    <text x="1270" y="824" fill="#FF7657" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" letter-spacing=".5">ONLINE</text>
+    <path d="M1101 842H1389" stroke="#475569" stroke-width="1"/>
+    <text x="1098" y="916" fill="#CBD5E1" font-family="Arial, Helvetica, sans-serif" font-size="14">Uma leitura sóbria para apresentação</text>
+    <text x="1098" y="938" fill="#CBD5E1" font-family="Arial, Helvetica, sans-serif" font-size="14">institucional e materiais da empresa.</text>
+  </g>
+  <text x="72" y="1048" fill="#94A3B8" font-family="Arial, Helvetica, sans-serif" font-size="13">Propostas vetoriais originais · sem ativos externos · ainda não aplicadas ao site</text>
+</svg>

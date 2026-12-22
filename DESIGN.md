@@ -45,7 +45,7 @@ Razões calculadas pela fórmula de contraste WCAG para as combinações utiliza
 ## Composição e movimento
 
 - Tipografia de sistema, sem download de fontes. Uma hierarquia clara, texto em português brasileiro e conteúdo centrado em negócios locais.
-- Wordmark textual “Meu Sistema Online”; não há logotipo aprovado neste checkout.
+- Wordmark do cabeçalho “MeuSistemaOnline”: “Meu” em peso regular, “Sistema” em negrito e “Online” em coral, com traço coral inferior. O nome acessível permanece “Meu Sistema Online”; esse tratamento é específico da landing institucional.
 - Cabeçalho de largura total fixo no topo durante a rolagem, com links âncora para seções reais e espaço de rolagem para que os títulos não fiquem sob o menu.
 - A arte do hero e os elementos de apoio são vetores abstratos em CSS/SVG, sem representar telas, métricas ou funcionalidades de produtos.
 - Entrada escalonada do texto do hero, flutuação leve da arte circular e revelação progressiva das seções, títulos, etapas, conteúdo e contato conforme entram na área visível. Uma linha acompanha a sequência real de etapas. Os títulos usados como destino do menu mantêm a posição estável e aparecem abaixo do cabeçalho fixo; a rolagem continua nativa, sem pinning ou scroll-snap.

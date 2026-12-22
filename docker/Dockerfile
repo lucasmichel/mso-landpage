@@ -5,7 +5,7 @@ WORKDIR /app
 
 RUN npm install --global pnpm@12.3.4
 COPY package.json pnpm-lock.yaml ./
-RUN pnpm install --frozen-lockfile
+RUN pnpm install --frozen-lockfile --fetch-timeout=600000 --network-concurrency=4
 
 COPY . .
 RUN pnpm build

@@ -58,7 +58,9 @@ function CompanyLandingPage() {
       <header className="site-header">
         <div className="site-header__inner">
           <MsoLandpageAnchor className="wordmark" href="#inicio" ariaLabel="Meu Sistema Online — início">
-            <span>Meu Sistema Online</span>
+            <span className="wordmark__text" aria-hidden="true">
+              <span>Meu</span><span className="wordmark__system">Sistema</span><span className="wordmark__online">Online</span>
+            </span>
           </MsoLandpageAnchor>
           <nav className="main-nav" aria-label="Navegação principal">
             <MsoLandpageAnchor href="#servicos">Serviços</MsoLandpageAnchor>

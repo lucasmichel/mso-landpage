@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="920" viewBox="0 0 1600 920" role="img" aria-labelledby="title description">
+  <title id="title">Três novos estudos de logotipo MSO</title>
+  <desc id="description">Três direções inéditas para Meu Sistema Online: wordmark MSO, monograma vetorial e assinatura monoespaçada com cursor.</desc>
+  <defs>
+    <linearGradient id="hot" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF5E3A"/>
+      <stop offset="1" stop-color="#FF9900"/>
+    </linearGradient>
+    <linearGradient id="surface" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#211A2A"/>
+      <stop offset="1" stop-color="#191420"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="920" fill="#0E0B16"/>
+  <circle cx="1410" cy="-30" r="330" fill="#FF5E3A" opacity=".05"/>
+  <text x="72" y="68" fill="#FF7657" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" letter-spacing="2">MEU SISTEMA ONLINE · NOVA RODADA</text>
+  <text x="72" y="124" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="39" font-weight="700" letter-spacing="-1.2">MSO como marca principal</text>
+  <text x="72" y="159" fill="#CBD5E1" font-family="Arial, Helvetica, sans-serif" font-size="17">Três direções originais para uma empresa desenvolvedora de software</text>
+
+  <!-- 01: Wordmark tipográfico -->
+  <g>
+    <rect x="56" y="194" width="476" height="652" rx="24" fill="url(#surface)" stroke="#475569" stroke-opacity=".56"/>
+    <text x="88" y="240" fill="#FF7657" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="1.8">DIREÇÃO 01</text>
+    <text x="88" y="279" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700">MSO essencial</text>
+    <text x="88" y="309" fill="#94A3B8" font-family="Arial, Helvetica, sans-serif" font-size="15">A sigla vira uma assinatura direta.</text>
+    <path d="M88 332H500" stroke="#475569" stroke-opacity=".5"/>
+    <text x="294" y="496" text-anchor="middle" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="104" font-weight="800" letter-spacing="-7">MS<tspan fill="#FF7657">O</tspan></text>
+    <path d="M178 518H410" stroke="url(#hot)" stroke-width="3" stroke-linecap="round"/>
+    <text x="294" y="556" text-anchor="middle" fill="#CBD5E1" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500" letter-spacing=".3">Meu Sistema Online</text>
+    <text x="88" y="665" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700">Direção</text>
+    <text x="88" y="695" fill="#CBD5E1" font-family="Arial, Helvetica, sans-serif" font-size="15">Acrônimo forte e fácil de reconhecer.</text>
+    <text x="88" y="720" fill="#CBD5E1" font-family="Arial, Helvetica, sans-serif" font-size="15">O nome completo explica a sigla.</text>
+    <path d="M88 765H180" stroke="#475569"/>
+    <text x="88" y="802" fill="#94A3B8" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="1.2">ASSINATURA</text>
+    <text x="88" y="827" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="14">MSO + nome por extenso</text>
+  </g>
+
+  <!-- 02: Monograma vetorial -->
+  <g>
+    <rect x="562" y="194" width="476" height="652" rx="24" fill="url(#surface)" stroke="#475569" stroke-opacity=".56"/>
+    <text x="594" y="240" fill="#FF7657" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="1.8">DIREÇÃO 02</text>
+    <text x="594" y="279" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700">Monograma MSO</text>
+    <text x="594" y="309" fill="#94A3B8" font-family="Arial, Helvetica, sans-serif" font-size="15">Três letras desenhadas como um só símbolo.</text>
+    <path d="M594 332H1006" stroke="#475569" stroke-opacity=".5"/>
+    <g transform="translate(688 404)">
+      <rect x="-22" y="-22" width="270" height="132" rx="25" fill="#0F0C15" stroke="#475569" stroke-width="2"/>
+      <path d="M0 82V12L32 46L64 12V82" fill="none" stroke="#FF7657" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M82 26C82 8 132 7 132 27C132 43 91 42 91 60C91 81 140 82 140 59" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+      <path d="M157 47C157 25 171 12 190 12C210 12 223 25 223 47C223 69 210 82 190 82C171 82 157 69 157 47Z" fill="none" stroke="url(#hot)" stroke-width="8"/>
+      <circle cx="190" cy="47" r="4" fill="#FF9900"/>
+    </g>
+    <text x="800" y="572" text-anchor="middle" fill="#CBD5E1" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500" letter-spacing=".3">Meu Sistema Online</text>
+    <text x="594" y="665" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700">Direção</text>
+    <text x="594" y="695" fill="#CBD5E1" font-family="Arial, Helvetica, sans-serif" font-size="15">Um emblema exclusivo para avatar,</text>
+    <text x="594" y="720" fill="#CBD5E1" font-family="Arial, Helvetica, sans-serif" font-size="15">favicon e materiais institucionais.</text>
+    <path d="M594 765H686" stroke="#475569"/>
+    <text x="594" y="802" fill="#94A3B8" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="1.2">ASSINATURA</text>
+    <text x="594" y="827" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="14">Símbolo MSO + nome por extenso</text>
+  </g>
+
+  <!-- 03: Assinatura monoespaçada -->
+  <g>
+    <rect x="1068" y="194" width="476" height="652" rx="24" fill="url(#surface)" stroke="#475569" stroke-opacity=".56"/>
+    <text x="1100" y="240" fill="#FF7657" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="1.8">DIREÇÃO 03</text>
+    <text x="1100" y="279" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700">MSO terminal</text>
+    <text x="1100" y="309" fill="#94A3B8" font-family="Arial, Helvetica, sans-serif" font-size="15">Uma referência técnica, enxuta e legível.</text>
+    <path d="M1100 332H1512" stroke="#475569" stroke-opacity=".5"/>
+    <text x="1306" y="484" text-anchor="middle" fill="#FFFFFF" font-family="Courier New, monospace" font-size="88" font-weight="700" letter-spacing="-6">MSO<tspan fill="#FF9900">_</tspan></text>
+    <path d="M1162 510H1450" stroke="#FF5E3A" stroke-width="2" stroke-linecap="round"/>
+    <text x="1306" y="550" text-anchor="middle" fill="#CBD5E1" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500" letter-spacing=".3">Meu Sistema Online</text>
+    <text x="1100" y="665" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700">Direção</text>
+    <text x="1100" y="695" fill="#CBD5E1" font-family="Arial, Helvetica, sans-serif" font-size="15">A sigla ganha personalidade com fonte</text>
+    <text x="1100" y="720" fill="#CBD5E1" font-family="Arial, Helvetica, sans-serif" font-size="15">monoespaçada e cursor discreto.</text>
+    <path d="M1100 765H1192" stroke="#475569"/>
+    <text x="1100" y="802" fill="#94A3B8" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="1.2">ASSINATURA</text>
+    <text x="1100" y="827" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="14">MSO_ + nome por extenso</text>
+  </g>
+  <text x="72" y="890" fill="#94A3B8" font-family="Arial, Helvetica, sans-serif" font-size="13">Estudos originais em vetor · paleta atual da landing · não aplicados ao site</text>
+</svg>

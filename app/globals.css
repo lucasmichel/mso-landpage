@@ -184,6 +184,37 @@ a:focus-visible {
   white-space: nowrap;
 }
 
+.site-header .wordmark {
+  align-items: stretch;
+  flex-direction: column;
+  gap: 0.42rem;
+  font-size: 1.8rem;
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+
+.wordmark__text {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.wordmark__system,
+.wordmark__online {
+  font-weight: 700;
+}
+
+.wordmark__online {
+  color: var(--color-accent);
+}
+
+.site-header .wordmark::after {
+  height: 3px;
+  border-radius: 999px;
+  background: var(--color-accent);
+  content: '';
+}
+
 .main-nav {
   display: flex;
   align-items: center;
@@ -1062,6 +1093,15 @@ p {
 
   .wordmark {
     font-size: 0.93rem;
+  }
+
+  .site-header .wordmark {
+    gap: 0.32rem;
+    font-size: 1.28rem;
+  }
+
+  .site-header .wordmark::after {
+    height: 2px;
   }
 
   .main-nav {
