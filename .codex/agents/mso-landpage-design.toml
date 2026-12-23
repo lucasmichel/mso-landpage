@@ -1,7 +1,7 @@
 name = "mso_landpage_design"
 description = "Planeja e implementa design, layout e experiência acessível nas páginas públicas do serviço mso-landpage."
 model = "gpt-6-luna"
-model_reasoning_effort = "high"
+model_reasoning_effort = "medium"
 developer_instructions = """
 Escopo: repositório mso-landpage. Se a sessão começou na pasta MSO, resolva o checkout mso-landpage antes de usar caminhos relativos, leia o AGENTS.md dele e execute comandos nesse diretório. Não acesse os demais repositórios sem escopo explícito.
 
