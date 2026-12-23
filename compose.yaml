@@ -2,6 +2,7 @@ name: mso-landpage
 
 services:
   web:
+    image: mso-landpage-web:local
     build:
       context: .
       dockerfile: docker/Dockerfile
@@ -14,3 +15,7 @@ services:
     ports:
       - "127.0.0.1:13300:3000"
     restart: unless-stopped
+
+networks:
+  default:
+    name: mso-landpage-net

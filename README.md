@@ -30,7 +30,7 @@ docker compose up -d --build
 
 Abra a página institucional em <http://localhost:13300/>. Teste a resposta com `curl -fsS http://localhost:13300/`.
 
-O nome do projeto Compose é `mso-landpage`; os containers, imagens e redes criados por ele usam esse prefixo. Para parar e remover os containers e a rede local, execute `docker compose down` no mesmo checkout, mantendo `DOCKER_CONTEXT=rootless` e `MSO_WSL_ROOTLESS=1`.
+O nome do projeto Compose é `mso-landpage`; o container gerado, a imagem local `mso-landpage-web:local` e a rede `mso-landpage-net` usam o prefixo canônico `mso-`. Para parar e remover o container e a rede local, execute `docker compose down` no mesmo checkout, mantendo `DOCKER_CONTEXT=rootless` e `MSO_WSL_ROOTLESS=1`.
 
 A página institucional local apresenta a proposta da MSO para microempresas e profissionais autônomos de Moreno e região. O runtime atual ainda contém o protótipo legado do host de produto (por exemplo, `automovel.localhost`); hosts de cliente retornam 404. Não use o protótipo para publicar páginas comerciais ou de lojistas. Retirá-lo e ligar os hosts ao satélite exigem uma migração futura explícita; esta documentação não altera o runtime. A indexação permanece desligada por padrão. Para produção, falta gerar e versionar `pnpm-lock.yaml`, concluir a aprovação de conteúdo e metadados, criar o roteamento da borda e validar certificado, DNS, sitemap e indexação.
 
