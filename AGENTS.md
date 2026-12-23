@@ -1,6 +1,6 @@
 # Instruções do projeto — mso-landpage
 
-`mso-landpage` é exclusivamente o site institucional da empresa Meu Sistema Online. A documentação canônica de arquitetura, SEO e negócio fica no checkout irmão `meuSistemaOnline/meuSistemaOnline/docs`; a atividade atual é [`14/ATV-002`](../meuSistemaOnline/meuSistemaOnline/docs/14-produto-descoberta/atividades/ATV-002-mso-landpage-container-dominios.md).
+`mso-landpage` é exclusivamente o site institucional da empresa Meu Sistema Online. Documentação canônica de arquitetura, SEO e negócio: `docs/` na raiz Git do checkout irmão `meuSistemaOnline` (atividade `14/ATV-002`). Localize a raiz, inclusive se o clone estiver aninhado.
 
 ## Regras
 
@@ -14,7 +14,7 @@
 - Não configure ou altere DNS, certificados, Traefik de produção, firewall, VPS ou ferramentas de webmaster sem pedido explícito.
 - Não versione `.env`, credenciais, tokens nem dados reais de clientes. Não publicar nem fazer push sem solicitação do usuário.
 
-Antes de mudar stack, roteamento ou metadados, leia `../meuSistemaOnline/meuSistemaOnline/docs/15-processo-convencoes-engenharia/STACK_FRONTEND.md` e o documento de arquitetura correspondente.
+Ao mudar stack, roteamento ou metadados, consulte apenas os trechos pertinentes de `docs/15-processo-convencoes-engenharia/STACK_FRONTEND.md` e arquitetura do checkout canônico.
 
 ## Branches e ambientes
 
@@ -26,12 +26,12 @@ Antes de mudar stack, roteamento ou metadados, leia `../meuSistemaOnline/meuSist
 ## Design e qualidade visual
 
 - Consulte `DESIGN.md` para os tokens e padrões visuais deste checkout. Ele descreve o estado inicial e os critérios de evolução, não aprova conteúdo comercial nem publicação.
-- Para novas páginas, traduza o pedido em brief visual concreto (público, objetivo, conteúdo aprovado, hierarquia, tokens, estados e comportamento responsivo) antes de implementar. Use `.agents/skills/mso-landpage-design/SKILL.md`.
-- Para criar direção de arte, briefs de imagens/vídeo ou prompts de mídia, use `.agents/skills/mso-landpage-art-direction/SKILL.md`. Gere ou integre ativos apenas a partir de conteúdo autorizado e preserve seus termos de uso e proveniência.
+- Novas páginas: use a skill `mso-landpage-design` para brief, layout, conteúdo e implementação. Não carregue o guia de mídia ou a auditoria de acessibilidade sem necessidade específica.
+- Para direção de arte ou briefs/prompts de mídia, use `.agents/skills/mso-landpage-art-direction/SKILL.md`. Gere ou integre ativos apenas a partir de conteúdo autorizado e preserve seus termos de uso e proveniência.
 - Para revisão visual, use `.agents/skills/mso-landpage-a11y/SKILL.md` junto com QA visual. Verifique teclado, foco, nomes acessíveis, estrutura semântica, contraste, alvos de toque e movimento reduzido.
 - Prefira HTML semântico, CSS e APIs nativas da plataforma quando atendem ao caso. Não instale ferramentas ou dependências sugeridas por guias externos sem revisar seus scripts, efeitos e necessidade para a tarefa.
 - Mantenha conteúdo e metadados renderizados no servidor. Componentes interativos devem ser client-side apenas quando necessário, sem converter conteúdo público em dependência de JavaScript.
 
 ## Evidência de aceite
 
-Antes de editar, defina o cenário, o resultado esperado e como comprová-lo. Ao concluir, use a [ficha de evidência da Landing](docs/EVIDENCIA.md). Para falha corrigida, registre o teste de regressão ou um roteiro reproduzível com evidência antes/depois, se disponível. Não conclua por nota subjetiva nem confunda CI verde com publicação.
+Antes de editar, defina o cenário, o resultado esperado e como comprová-lo. Ao concluir, use a [ficha de evidência da Landing](docs/EVIDENCIA.md). Para falha corrigida, rode primeiro o menor teste de regressão ou roteiro com evidência antes/depois; depois execute o gate exigido, sem reduzir cobertura. Em tarefas longas, checkpoint curto e logs filtrados sem dados reais. Não conclua por nota subjetiva nem confunda CI verde com publicação.

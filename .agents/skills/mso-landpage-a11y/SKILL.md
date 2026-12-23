@@ -1,6 +1,6 @@
 ---
 name: mso-landpage-a11y
-description: Use ao revisar ou depurar acessibilidade de páginas públicas, componentes, navegação e animações do mso-landpage.
+description: Audite acessibilidade em páginas públicas do mso-landpage, incluindo teclado, foco, contraste e movimento reduzido; não para revisão apenas textual.
 ---
 
 # Revisão de acessibilidade — mso-landpage

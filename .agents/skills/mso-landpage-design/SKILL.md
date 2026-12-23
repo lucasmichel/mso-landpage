@@ -1,13 +1,13 @@
 ---
 name: mso-landpage-design
-description: Use ao planejar ou implementar identidade visual, layout, componentes e conteúdo de páginas públicas no mso-landpage.
+description: Planeje ou implemente layout, componentes e conteúdo público do mso-landpage. Use direção de arte apenas para mídia e a skill a11y para auditoria visual/acessível.
 ---
 
 # Design de páginas públicas MSO
 
 ## Antes de desenhar
 
-1. Leia `AGENTS.md`, `DESIGN.md`, `README.md` e os documentos canônicos referenciados no AGENTS quando a tarefa envolver arquitetura, conteúdo, SEO ou domínios.
+1. Siga AGENTS; consulte DESIGN.md para design, README para comandos e somente fontes canônicas pertinentes à tarefa.
 2. Inspecione a página, CSS, componentes, assets e dependências existentes. Separe estilos implementados de intenção futura.
 3. Faça um brief curto: público, objetivo da visita, mensagem principal, conteúdo aprovado, ação desejada, páginas/estados, identidade aprovada, dispositivos e limitações.
 4. Não invente marca, funcionalidades, preço, resultado, depoimento, métrica ou informação de cliente. Registre como pendência o conteúdo que não tenha fonte aprovada.

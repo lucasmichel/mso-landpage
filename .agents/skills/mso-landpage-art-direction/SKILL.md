@@ -1,6 +1,6 @@
 ---
 name: mso-landpage-art-direction
-description: Use ao planejar, selecionar ou gerar imagens, vídeo e direção visual para páginas públicas do mso-landpage.
+description: Planeje direção de arte, selecione ou gere mídias para páginas do mso-landpage; não para ajustes de texto, layout ou auditoria de acessibilidade.
 ---
 
 # Direção de arte e mídia — mso-landpage
