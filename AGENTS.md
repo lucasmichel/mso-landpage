@@ -35,3 +35,11 @@ Ao mudar stack, roteamento ou metadados, consulte apenas os trechos pertinentes 
 ## Evidência de aceite
 
 Antes de editar, defina o cenário, o resultado esperado e como comprová-lo. Ao concluir, use a [ficha de evidência da Landing](docs/EVIDENCIA.md). Para falha corrigida, rode primeiro o menor teste de regressão ou roteiro com evidência antes/depois; depois execute o gate exigido, sem reduzir cobertura. Em tarefas longas, checkpoint curto e logs filtrados sem dados reais. Não conclua por nota subjetiva nem confunda CI verde com publicação.
+
+## Roteamento de agentes Codex — custo e risco
+
+Antes de agir, classifique a solicitação: implementação, correção, revisão ou tarefa simples/documentação; classifique risco (normal/crítico). Planeje com Luna High. Para tarefa direta de baixo risco, prefira Luna Medium ao abrir a sessão; se já estiver em High, execute diretamente, sem delegar só para trocar esforço. Em dúvida sobre o risco, adote a classificação mais conservadora. Implementação/bug: Luna High no escopo pertinente; prove regressão e execute o gate. Revisão sem pedido de correção: somente leitura e achados concretos, não edite.
+
+Para mudanças críticas (segurança, autorização, tenant, dados/migrations/seeders, inicialização/infra de risco ou financeiro), delegue explicitamente ao perfil Astra High **independente do executor**; aguarde o resultado antes do aceite. Trate falha/lacuna com correção focada e nova revisão pertinente. Não execute operações destrutivas ou publique sem as autorizações aplicáveis. Se um perfil/modelo estiver indisponível, registre bloqueio do aceite crítico, sem simulá-lo. O orquestrador não troca seu próprio modelo automaticamente; o seletor da sessão controla o principal, os perfis TOML controlam os subagentes. Use Max apenas se necessário e autorizado pelo usuário; não lance agentes paralelos por ritual. Retorne resumos com critérios, comandos/exit codes e lacunas; não confunda escolha de modelo com prova de qualidade.
+
+Planejamento e implementação visual/bug: mso_landpage_design; revisão comum de conteúdo/a11y: Luna High com as skills de design/a11y. Segurança, privacidade, exposição pública ou roteamento de ambiente: mso_landpage_critical_reviewer.
