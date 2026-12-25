@@ -1,0 +1,53 @@
+#!/bin/bash
+set -euo pipefail
+umask 077
+export HOME=/home/mso-landpage
+export PATH=/usr/bin:/bin
+export XDG_RUNTIME_DIR="/run/user/$(id -u)"
+export DOCKER_HOST="unix://$XDG_RUNTIME_DIR/docker.sock"
+export PUBLIC_BASE_DOMAIN=localhost LANDPAGE_INDEXABLE=false PRODUCT_HOST_LABEL=automovel
+export LANDPAGE_ENV=homologacao
+unset DOCKER_CONTEXT COMPOSE_FILE COMPOSE_ENV_FILES GIT_DIR GIT_WORK_TREE
+/usr/bin/docker info --format '{{json .SecurityOptions}}' | grep -q rootless
+requested=''
+case "${SSH_ORIGINAL_COMMAND-}" in
+  probe-landing) echo MSO_LANDING_RESTRICTED_ACCESS_OK; exit 0 ;;
+  deploy-landing\ *)
+    requested="${SSH_ORIGINAL_COMMAND#deploy-landing }"
+    [[ "$requested" =~ ^[a-f0-9]{64}$ ]] || { echo 'Revisão inválida' >&2; exit 64; }
+    ;;
+  *) echo 'Comando não autorizado' >&2; exit 64 ;;
+esac
+exec 9>"$HOME/app/deploy.lock"
+flock -n 9
+/usr/bin/python3 /usr/local/libexec/mso-maintenance/deploy-allowed.py
+src="$HOME/app/source"
+ref=013502cccdd262401df3ddb0e39b584b3ea718e362f74f443dc3cf430b243a24
+if ! test -d "$src/.git"; then
+  git clone --no-checkout --quiet https://github.com/lucasmichel/mso-landpage.git "$src"
+fi
+test "$(git -C "$src" remote get-url origin)" = 'https://github.com/lucasmichel/mso-landpage.git'
+if [[ -n "$requested" ]]; then
+  # O segredo não recebe shell nem referências de outros ramos/repositórios.
+  git -C "$src" fetch --no-tags origin refs/heads/develop
+  test "$(git -C "$src" rev-parse FETCH_HEAD)" = "$requested" || {
+    echo 'Commit ultrapassado ou fora da ponta de develop; deploy recusado.' >&2; exit 65;
+  }
+  ref="$requested"
+else
+  git -C "$src" fetch --no-tags origin "$ref"
+fi
+git -C "$src" -c advice.detachedHead=false checkout --detach "$ref"
+test "$(git -C "$src" rev-parse HEAD)" = "$ref"
+cd "$src"
+docker compose --file compose.yaml --env-file /dev/null config -q
+# Só substitui o contêiner após a nova imagem ser construída com sucesso.
+docker compose --file compose.yaml --env-file /dev/null build
+docker compose --file compose.yaml --env-file /dev/null up -d --no-build --wait --wait-timeout 120
+tmp=$(mktemp)
+trap 'rm -f -- "$tmp"' EXIT
+curl -fsS --retry 12 --retry-connrefused --retry-delay 2 --max-time 8 http://localhost:13300/ -o "$tmp"
+grep -qi 'noindex' "$tmp"
+test "$(curl -sS --max-time 8 -H 'Host: not-preview.invalid' -o /dev/null -w '%{http_code}' http://localhost:13300/)" = 404
+echo MSO_LANDING_HML_OK
+printf 'MSO_LANDING_DEPLOYED:%s\n' "$ref"

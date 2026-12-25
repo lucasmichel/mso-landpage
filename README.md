@@ -56,3 +56,27 @@ Cada environment deve permitir só a branch correspondente e aplicar a aprovaç�
 - Produção: variável de repositório `LANDING_ENABLE_PRODUCAO`, variável de environment `LANDING_DEPLOY_ENABLED`, secrets `LANDING_DEPLOY_KEY`, `LANDING_KNOWN_HOSTS`, `LANDING_HOST` e variável `LANDING_PORT`. Nunca reutilize credenciais de homologação.
 
 Referência: [promoção de ambientes no MSO](https://github.com/lucasmichel/meuSistemaOnline/blob/develop/docs/11-devops-cicd-versionamento/PROMOCAO_AMBIENTES.md).
+
+### Coordenação com manutenção do host
+
+Na homologação, a inspeção somente leitura de 25/12/2026 constatou que o
+publicador SSH restrito `/usr/local/libexec/mso-hml-deploy-landing` adquire
+`flock -n` no arquivo `/home/mso-landpage/app/deploy.lock` antes de
+clone/fetch/build/Compose. Preserve a aquisição exclusiva até o término da
+publicação e validação; não substitua o arquivo por outro inode nem o remova
+durante a operação. A rotina semanal do `mso-create-server` deve adquirir
+esse mesmo lock antes de atualizar ou reiniciar o host. Se ocupado, nenhum
+patch/reboot será aplicado. A confirmação de concorrência real em HML
+depende da ativação controlada da manutenção e do publicador autorizado.
+A produção, quando existir, terá contrato próprio; não copie caminhos HML.
+
+A versão canônica do receptor restrito está em
+`infra/deploy/mso-hml-deploy-landing`. Ela mantém a validação do comando
+e da revisão na ponta de develop, e acrescenta a consulta obrigatória ao
+gate após o lock. Na adoção HML (ainda pendente), instale primeiro
+o gate do `mso-create-server --stage`; compare o receptor ativo contra
+a versão revisada, obtenha a aprovação da alteração, preserve backup e
+restrições SSH e substitua o receptor no mesmo caminho por arquivo
+root:root 0755. O teste descartável
+`python3 infra/deploy/test_hml_deploy_gate.py` prova recusa antes de
+Git/Compose, inclusive sob concorrência; não instala nada na VPS.

@@ -18,6 +18,10 @@ jobs:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
           persist-credentials: false
+      - name: Validar proteção do publicador HML antes do build
+        run: |
+          bash -n infra/deploy/mso-hml-deploy-landing
+          python3 -B -m unittest discover -s infra/deploy -p "test_*.py"
       - name: Preparar Docker rootless no runner descartável
         run: |
           sudo apt-get update -qq
