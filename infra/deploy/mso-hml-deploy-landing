@@ -18,8 +18,12 @@ case "${SSH_ORIGINAL_COMMAND-}" in
     ;;
   *) echo 'Comando não autorizado' >&2; exit 64 ;;
 esac
-exec 9>"$HOME/app/deploy.lock"
+lock="$HOME/app/deploy.lock"
+[[ -f "$lock" && ! -L "$lock" ]] || { echo 'Lock ausente ou inválido' >&2; exit 1; }
+exec 9<"$lock"
+[[ -f /proc/self/fd/9 && /proc/self/fd/9 -ef "$lock" ]] || { echo 'Inode do lock mudou' >&2; exit 1; }
 flock -n 9
+[[ -f /proc/self/fd/9 && /proc/self/fd/9 -ef "$lock" ]] || { echo 'Inode do lock mudou' >&2; exit 1; }
 /usr/bin/python3 /usr/local/libexec/mso-maintenance/deploy-allowed.py
 src="$HOME/app/source"
 ref=013502cccdd262401df3ddb0e39b584b3ea718e362f74f443dc3cf430b243a24
@@ -41,13 +45,64 @@ git -C "$src" -c advice.detachedHead=false checkout --detach "$ref"
 test "$(git -C "$src" rev-parse HEAD)" = "$ref"
 cd "$src"
 docker compose --file compose.yaml --env-file /dev/null config -q
+container="$(docker compose --file compose.yaml --env-file /dev/null ps -q web)"
+[[ -n "$container" ]] || { echo 'Contêiner ativo anterior ausente; deploy recusado' >&2; exit 1; }
+previous_image="$(docker inspect --type=container --format '{{.Image}}' "$container")"
+[[ "$previous_image" =~ ^sha256:[a-f0-9]{64}$ ]] || { echo 'ID da imagem ativa inválido' >&2; exit 1; }
+rollback_tag="mso-landpage-web:rollback-${ref:0:12}-$$"
+docker image tag "$previous_image" "$rollback_tag"
+deploy_started=0
+deploy_accepted=0
+landing_acceptance_check() {
+  local body code
+  body="$(mktemp)"
+  if ! curl -fsS --retry 12 --retry-connrefused --retry-delay 2 --max-time 8 http://localhost:13300/ -o "$body"; then
+    rm -f -- "$body"
+    return 1
+  fi
+  grep -qi 'noindex' "$body" || { rm -f -- "$body"; return 1; }
+  rm -f -- "$body"
+  code="$(curl -sS --max-time 8 -H 'Host: not-preview.invalid' -o /dev/null -w '%{http_code}' http://localhost:13300/)" || return 1
+  [[ "$code" == 404 ]]
+}
+landing_finish() {
+  local status=$? rollback_ok=0 restored_container restored_image
+  trap - EXIT
+  if [[ "$deploy_started" == 1 && "$deploy_accepted" != 1 ]]; then
+    echo 'Deploy recusado; restaurando a imagem ativa anterior.' >&2
+    if docker image tag "$rollback_tag" mso-landpage-web:local &&
+      docker compose --file compose.yaml --env-file /dev/null up -d --no-build --wait --wait-timeout 120 &&
+      landing_acceptance_check; then
+      restored_container="$(docker compose --file compose.yaml --env-file /dev/null ps -q web)" || restored_container=''
+      restored_image=''
+      if [[ -n "$restored_container" ]]; then
+        restored_image="$(docker inspect --type=container --format '{{.Image}}' "$restored_container")" || restored_image=''
+      fi
+      if [[ -n "$restored_container" && "$restored_image" == "$previous_image" ]]; then
+        echo 'MSO_LANDING_ROLLBACK_OK' >&2
+        rollback_ok=1
+      else
+        echo "MSO_LANDING_ROLLBACK_FAILED: tag preservada $rollback_tag" >&2
+        status=1
+      fi
+    else
+      echo "MSO_LANDING_ROLLBACK_FAILED: tag preservada $rollback_tag" >&2
+      status=1
+    fi
+  fi
+  if [[ "$deploy_started" != 1 || "$deploy_accepted" == 1 || "$rollback_ok" == 1 ]]; then
+    docker image rm "$rollback_tag" >/dev/null 2>&1 || true
+  fi
+  exit "$status"
+}
+trap landing_finish EXIT
 # Só substitui o contêiner após a nova imagem ser construída com sucesso.
 docker compose --file compose.yaml --env-file /dev/null build
+deploy_started=1
 docker compose --file compose.yaml --env-file /dev/null up -d --no-build --wait --wait-timeout 120
-tmp=$(mktemp)
-trap 'rm -f -- "$tmp"' EXIT
-curl -fsS --retry 12 --retry-connrefused --retry-delay 2 --max-time 8 http://localhost:13300/ -o "$tmp"
-grep -qi 'noindex' "$tmp"
-test "$(curl -sS --max-time 8 -H 'Host: not-preview.invalid' -o /dev/null -w '%{http_code}' http://localhost:13300/)" = 404
+landing_acceptance_check
+deploy_accepted=1
+docker image rm "$rollback_tag" >/dev/null 2>&1 || true
+trap - EXIT
 echo MSO_LANDING_HML_OK
 printf 'MSO_LANDING_DEPLOYED:%s\n' "$ref"

@@ -73,7 +73,10 @@ A produção, quando existir, terá contrato próprio; não copie caminhos HML.
 A versão canônica do receptor restrito está em
 `infra/deploy/mso-hml-deploy-landing`. Ela mantém a validação do comando
 e da revisão na ponta de develop, e acrescenta a consulta obrigatória ao
-gate após o lock. Na adoção HML (ainda pendente), instale primeiro
+gate após o lock. Antes do build, preserva por tag o ID da imagem ativa; se o
+novo contêiner ou os checks HTTP falharem, restaura a imagem anterior e repete
+os checks e confere o ID da imagem ativa. Se a restauração não puder ser
+confirmada, preserva a tag de recuperação e retorna falha. Na adoção HML (ainda pendente), instale primeiro
 o gate do `mso-create-server --stage`; compare o receptor ativo contra
 a versão revisada, obtenha a aprovação da alteração, preserve backup e
 restrições SSH e substitua o receptor no mesmo caminho por arquivo
